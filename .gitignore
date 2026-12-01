@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.idea/
+.vscode/
+.DS_Store
+rag/chroma_db/
+browser/screenshots/*.png
+playwright-report/
+test-results/
+

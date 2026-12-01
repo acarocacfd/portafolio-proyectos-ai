@@ -1,0 +1,8 @@
+[
+  {"query": "Replace with question 1", "expected": "expected answer fragment 1"},
+  {"query": "Replace with question 2", "expected": "expected answer fragment 2"},
+  {"query": "Replace with question 3", "expected": "expected answer fragment 3"},
+  {"query": "Replace with question 4", "expected": "expected answer fragment 4"},
+  {"query": "Replace with question 5", "expected": "expected answer fragment 5"}
+]
+
