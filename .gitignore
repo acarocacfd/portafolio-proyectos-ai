@@ -8,6 +8,12 @@ venv/
 .vscode/
 .DS_Store
 rag/chroma_db/
+rag/data/*
+!rag/data/.gitkeep
+!rag/data/evaluation.sample.json
+chat_with_pdfs/data/*
+!chat_with_pdfs/data/.gitkeep
+chat_with_pdfs/storage/
 browser/screenshots/*.png
 playwright-report/
 test-results/
