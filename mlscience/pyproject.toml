@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlscience-demand-forecasting"
+version = "0.1.0"
+description = "Production-style time-series ML portfolio project with deployment and monitoring"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.100", "uvicorn[standard]>=0.23"]
+dev = ["fastapi>=0.100", "uvicorn[standard]>=0.23"]
+
+[project.scripts]
+mlscience = "mlscience.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mlscience*"]

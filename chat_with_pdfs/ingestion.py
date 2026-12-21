@@ -8,10 +8,6 @@ from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
 
-from docx import Document
-from pypdf import PdfReader
-
-
 SUPPORTED_EXTENSIONS = {".pdf", ".md", ".txt", ".docx"}
 
 
@@ -45,12 +41,16 @@ def load_file(path: Path, source: str | None = None) -> list[TextUnit]:
     if suffix not in SUPPORTED_EXTENSIONS:
         raise ValueError(f"Unsupported file type: {suffix}")
     if suffix == ".pdf":
+        from pypdf import PdfReader
+
         reader = PdfReader(path)
         units = [
             TextUnit(label, page_number, clean_text(page.extract_text() or ""))
             for page_number, page in enumerate(reader.pages, start=1)
         ]
     elif suffix == ".docx":
+        from docx import Document
+
         document = Document(path)
         units = [TextUnit(label, None, clean_text("\n".join(p.text for p in document.paragraphs)))]
     else:

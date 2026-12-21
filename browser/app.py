@@ -10,7 +10,10 @@ from pathlib import Path
 from urllib.parse import quote_plus
 
 import requests
-from playwright.sync_api import Page, sync_playwright
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from playwright.sync_api import Page
 
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
@@ -82,6 +85,8 @@ def run_agent(
     max_steps: int = MAX_STEPS,
     timeout_seconds: int = TIMEOUT_SECONDS,
 ) -> list[dict]:
+    from playwright.sync_api import sync_playwright
+
     screenshot_dir.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     history: list[dict] = []

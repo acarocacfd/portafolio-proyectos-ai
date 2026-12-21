@@ -7,10 +7,6 @@ import re
 from pathlib import Path
 from typing import Sequence
 
-import chromadb
-from rank_bm25 import BM25Okapi
-from sentence_transformers import CrossEncoder, SentenceTransformer
-
 from .config import Settings
 from .ingestion import Chunk, chunk_units, content_hash, load_file
 
@@ -32,6 +28,9 @@ def reciprocal_rank_fusion(
 
 class HybridRetriever:
     def __init__(self, settings: Settings) -> None:
+        import chromadb
+        from sentence_transformers import CrossEncoder, SentenceTransformer
+
         self.settings = settings
         settings.storage_dir.mkdir(parents=True, exist_ok=True)
         self.embedder = SentenceTransformer(settings.embedding_model)
@@ -123,6 +122,8 @@ class HybridRetriever:
         dense_ids = dense["ids"][0]
 
         corpus_ids = list(by_id)
+        from rank_bm25 import BM25Okapi
+
         bm25 = BM25Okapi([tokenize_lexical(by_id[item_id]["text"]) for item_id in corpus_ids])
         lexical_scores = bm25.get_scores(tokenize_lexical(query))
         lexical_ids = [

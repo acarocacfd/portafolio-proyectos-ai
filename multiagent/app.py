@@ -10,9 +10,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Annotated, TypedDict
 
 import requests
-from langgraph.graph import END, START, StateGraph
-
-
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
 QWEN_MODEL = os.getenv("QWEN_MODEL", "qwen3-local:latest")
 NEMOTRON_MODEL = os.getenv(
@@ -98,6 +95,8 @@ Worker outputs: {json.dumps(outputs, ensure_ascii=False)}"""
 
 
 def build_graph():
+    from langgraph.graph import END, START, StateGraph
+
     graph = StateGraph(PipelineState)
     graph.add_node("planner", planner)
     graph.add_node("workers", workers)

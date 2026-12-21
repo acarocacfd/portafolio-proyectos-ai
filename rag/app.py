@@ -9,10 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Sequence
 
-import chromadb
 import requests
-from pypdf import PdfReader
-from sentence_transformers import CrossEncoder, SentenceTransformer
 
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
@@ -39,6 +36,8 @@ def load_documents(data_dir: Path) -> list[tuple[str, str]]:
         if path.suffix.lower() in {".md", ".txt"}:
             text = path.read_text(encoding="utf-8")
         elif path.suffix.lower() == ".pdf":
+            from pypdf import PdfReader
+
             text = "\n".join(page.extract_text() or "" for page in PdfReader(path).pages)
         else:
             continue
@@ -75,6 +74,9 @@ class RAGSystem:
         persist_dir: Path = Path("rag/chroma_db"),
         collection_name: str = "documents",
     ) -> None:
+        import chromadb
+        from sentence_transformers import CrossEncoder, SentenceTransformer
+
         self.embedder = SentenceTransformer(EMBED_MODEL)
         self.reranker = CrossEncoder(RERANK_MODEL)
         self.client = chromadb.PersistentClient(path=str(persist_dir))
